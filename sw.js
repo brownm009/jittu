@@ -1,5 +1,5 @@
 // Offline-Cache: App läuft auch ohne Internet
-const CACHE = 'jittu-v1';
+const CACHE = 'jittu-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
