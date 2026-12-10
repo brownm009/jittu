@@ -196,6 +196,11 @@ button:disabled{cursor:default}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px}
 .ch input.txt,.ownf input,.ownf select,.mom input{width:100%;font:400 17px/24px var(--ft);border:0;border-radius:14px;padding:12px 14px;min-height:48px;color:var(--ink);background:var(--sunken)}
 .ch .qc{margin-top:10px}.ch .qc .chip{min-height:40px;font-size:14px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{text-align:left;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:18px;padding:14px 16px;min-height:64px;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.opt:active{box-shadow:inset 0 0 0 2px var(--ink)}
+.opt small{font:600 12px/16px var(--ft);color:var(--muted);letter-spacing:.02em}
+.opt b{font:600 17px/23px var(--ft)}
 .ownf{background:var(--sunken);border-radius:14px;padding:14px;margin-top:16px;display:grid;gap:10px}
 .ownf input,.ownf select{background:var(--surface)}.ownf .pri:disabled{background:var(--surface)}
 .ownf label{font:600 13px/18px var(--ft);color:var(--muted)}
@@ -396,7 +401,7 @@ $("areas").innerHTML=A.map((a,i)=>`<button class="ar" data-a="${i}" aria-pressed
 [...$("goal").children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.g===pickG));$("setOk").disabled=!pickA.length}
 $("areas").onclick=e=>{const b=e.target.closest(".ar");if(!b)return;const i=+b.dataset.a;if(pickA.includes(i))pickA=pickA.filter(x=>x!==i);else{if(pickA.length>=3){toast("Max. 3 Themen – lieber fokussiert");return}pickA.push(i)}b.setAttribute("aria-pressed",pickA.includes(i));$("setOk").disabled=!pickA.length};
 $("goal").onclick=e=>{const b=e.target.closest("button");if(!b)return;pickG=+b.dataset.g;[...$("goal").children].forEach(x=>x.setAttribute("aria-pressed",x===b))};
-$("setOk").onclick=()=>{st.areas=pickA;st.goal=pickG;pickA.forEach(a=>{if(!st.lvl[a])st.lvl[a]=1});if(st.cur&&st.cur.ph==="pre"&&!st.areas.includes(st.cur.a))st.cur=null;st.placed=st.placed||{};
+$("setOk").onclick=()=>{st.areas=pickA;st.goal=pickG;pickA.forEach(a=>{if(!st.lvl[a])st.lvl[a]=1});if(st.cur&&(st.cur.ph==="pre"||st.cur.ph==="pick")&&!st.areas.includes(st.cur.a))st.cur=null;st.placed=st.placed||{};
 const need=pickA.filter(a=>!st.placed[a]&&!st.log.some(x=>x.a===a));if(need.length){startPlace(need);return}finishSetup()};
 function finishSetup(){st.setup=true;$("place").hidden=true;save();route()}
 /* ---------- Einstufung: wo startest du? ---------- */
@@ -409,7 +414,7 @@ $("pOk").disabled=true;$("pNeed").hidden=false;$("pOk").textContent=pI===pQ.leng
 $("pQs").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const g=b.parentElement,i=+g.dataset.q;pAns[i]=+b.dataset.v;g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));const ok=pAns.every(x=>x!=null);$("pOk").disabled=!ok;$("pNeed").hidden=ok};
 /* Start = knapp über dem, was sich noch leicht anfühlt */
 function placeLevel(ans){let lv=1;for(let i=0;i<PL.length;i++){if(ans[i]===0)lv=Math.min(6,PL[i]+1);else{if(ans[i]===1)lv=Math.max(lv,PL[i]);break}}return lv}
-function placeNext(lv){const a=pQ[pI];st.lvl[a]=lv;st.placed[a]=true;if(st.cur&&st.cur.a===a&&st.cur.ph==="pre")st.cur=null;
+function placeNext(lv){const a=pQ[pI];st.lvl[a]=lv;st.placed[a]=true;if(st.cur&&(st.cur.ph==="pick"||(st.cur.a===a&&st.cur.ph==="pre")))st.cur=null;
 if(++pI<pQ.length){drawPlace();return}
 const sum=pQ.map(x=>A[x].n+": Stufe "+st.lvl[x]).join(" · ");finishSetup();toast("Startstufen: "+sum)}
 $("pOk").onclick=()=>placeNext(placeLevel(pAns));
@@ -436,7 +441,10 @@ $("days").innerHTML=wd.map((w,i)=>{const d=key(new Date(m.getTime()+i*864e5));re
 /* ---------- Challenge ---------- */
 function lastPracticed(a){const l=st.log.filter(x=>x.a===a).map(x=>x.d).sort();return l.length?l[l.length-1]:""}
 function nextArea(excl){const list=st.areas.filter(a=>a!==excl);const pool=list.length?list:st.areas;return pool.slice().sort((x,y)=>lastPracticed(x).localeCompare(lastPracticed(y))||st.areas.indexOf(x)-st.areas.indexOf(y))[0]}
-function ensureCur(){const c=st.cur;if(c&&(c.ph==="go"||c.ph==="post"||(c.d===T()&&st.areas.includes(c.a))))return;if(c&&c.ph==="done"&&c.d===T())return;st.cur=newCur(nextArea());save()}
+function pickCur(){const c=newCur(nextArea());c.ph="pick";return c}
+function pickOpts(){const ord=st.areas.slice().sort((x,y)=>lastPracticed(x).localeCompare(lastPracticed(y))||st.areas.indexOf(x)-st.areas.indexOf(y));const per=ord.length===1?4:ord.length===2?3:2,o=[];
+for(let k=0;k<per;k++)ord.forEach(a=>{const b=newCur(a),n=A[a].L[b.l-1].length;if(k<n)o.push({a,l:b.l,v:(b.v+k)%n})});return o}
+function ensureCur(){const c=st.cur;if(c&&(c.ph==="go"||c.ph==="post"||(c.d===T()&&st.areas.includes(c.a))))return;if(c&&c.ph==="done"&&c.d===T())return;st.cur=pickCur();save()}
 let ai=null,aiTxt="";
 const OWN_TIP="Deine eigene Challenge. Mach sie so klein, dass du sie heute wirklich schaffst.";
 st.custom=st.custom||[];st.moments=st.moments||[];
@@ -445,12 +453,12 @@ const logTxt=l=>l.cu||CH(l.a,l.l,l.v)[0];
 const PLANQ=["Heute in der Pause","Nach der Schule","Beim Einkaufen","Beim Training"];
 let ownOpen=false;
 function renderCh(){ensureCur();const c=st.cur,ar=A[c.a],ch=chOf(c),el=$("ch"),own=c.cu!=null;
+if(c.ph==="pick"){el.innerHTML=`<div class="meta"><span>Heute</span><span>Aussuchen</span></div><h2>Was traust du dich heute?</h2><p class="tip">Such dir eine aus. Danach schätzt du ein, wie nervös sie dich macht.</p><div class="opts" id="opts">${pickOpts().map(o=>`<button class="opt" data-a="${o.a}" data-l="${o.l}" data-v="${o.v}"><small>${esc(A[o.a].n)} · Stufe ${o.l}/6</small><b>${esc(CH(o.a,o.l,o.v)[0])}</b></button>`).join("")}</div><div class="acts"><button class="ghost" id="ownBtn">${ownOpen?"Abbrechen":"Eigene Challenge"}</button></div>${ownOpen?`<div class="ownf"><label for="ownT">Was willst du dich trauen?</label><input id="ownT" maxlength="120" placeholder="z. B. Trainer um Feedback bitten"><label for="ownA">Thema</label><select id="ownA">${st.areas.map(a=>`<option value="${a}" ${a===c.a?"selected":""}>${esc(A[a].n)}</option>`).join("")}</select><button class="pri" id="ownOk" disabled>Übernehmen</button><p class="small" style="margin:0">Wird gespeichert – du findest sie später unter „Leiter“.</p></div>`:""}`;bindCh();return}
 let h=`<div class="meta"><span>${esc(ar.n)} · ${own?"Eigene":"Stufe "+c.l+"/6"}</span><span>${c.ph==="done"?"Erledigt":c.ph==="pre"?"Schritt 1 von 3":c.ph==="go"?"Schritt 2 von 3":"Schritt 3 von 3"}</span></div><h2>${esc(ch[0])}</h2><p class="tip">${esc(ch[1])}</p>`;
 if(c.ph==="pre"){h+=`<div class="step"><h4>Wie nervös macht dich das gerade?</h4><div class="sld"><input type="range" min="0" max="10" step="1" value="${c.fear??5}" id="fearIn" class="${c.fear==null?"unset":""}" style="--p:${c.fear==null?0:c.fear*10}%" aria-label="Nervosität vorher, 0 entspannt bis 10 Panik"><b id="fearOut">${c.fear??"–"}</b></div><div class="scale"><span>0 · entspannt</span><span>10 · Panik</span></div></div>
 <div class="step"><h4>Was befürchtest du?</h4><div class="chips" id="fearChips">${FEARS.map((f,i)=>`<button class="chip" data-f="${i}" aria-pressed="${c.f.includes(i)}">${f}</button>`).join("")}</div></div>
 <div class="step"><details class="plan" ${c.plan?"open":""}><summary>Wann und wo machst du's?<span>Plan machen</span></summary><input class="txt" id="planIn" maxlength="140" value="${esc(c.plan||"")}" placeholder="Wenn ich … bin, dann …" aria-label="Wann und wo du die Challenge machst"><div class="chips qc" id="planQ">${PLANQ.map(x=>`<button class="chip" data-p="${esc(x)}" aria-pressed="false">${x}</button>`).join("")}</div><p class="small">Ein konkreter Plan macht's deutlich wahrscheinlicher, dass du's wirklich durchziehst.</p></details></div>
-${c.fear==null?`<p class="need" id="needPre">Schieb den Regler auf deinen Wert.</p>`:""}<div class="acts"><button class="go" id="goBtn" ${c.fear==null?"disabled":""}>Vorhersage speichern</button>${own?`<button class="ghost" id="stdBtn">Zurück zur Leiter</button>`:`<button class="ghost" id="varBtn">Andere Variante</button><button class="ghost" id="swapBtn">Anderes Thema</button>`}<button class="ghost" id="ownBtn">${ownOpen?"Abbrechen":"Eigene Challenge"}</button></div>
-${ownOpen?`<div class="ownf"><label for="ownT">Was willst du dich trauen?</label><input id="ownT" maxlength="120" placeholder="z. B. Trainer um Feedback bitten"><label for="ownA">Thema</label><select id="ownA">${st.areas.map(a=>`<option value="${a}" ${a===c.a?"selected":""}>${esc(A[a].n)}</option>`).join("")}</select><button class="pri" id="ownOk" disabled>Übernehmen</button><p class="small" style="margin:0">Wird gespeichert – du findest sie später unter „Leiter“.</p></div>`:""}`}
+${c.fear==null?`<p class="need" id="needPre">Schieb den Regler auf deinen Wert.</p>`:""}<div class="acts"><button class="go" id="goBtn" ${c.fear==null?"disabled":""}>Vorhersage speichern</button><button class="ghost" id="backPick">Andere aussuchen</button></div>`}
 else if(c.ph==="go"){h+=`<div class="pred">Deine Vorhersage: Nervosität <b>${c.fear}/10</b>${c.f.length?" · Befürchtung: "+c.f.map(i=>esc(FEARS[i])).join(", "):""}${c.plan?`<br>Dein Plan: <b>${esc(c.plan)}</b>`:""}</div>
 <div class="acts"><button class="go" id="doneBtn">Gemacht – eintragen</button><button class="ghost" id="helpBtn">60-Sek.-Hilfe</button><button class="ghost" id="aiBtn" ${ai?"":"hidden"}>Wie fang ich an?</button><button class="ghost" id="smallBtn">Kleinerer Schritt</button><button class="ghost" id="skipBtn">Hat heute nicht geklappt</button></div><div id="helpBox"></div><div id="aiBox"></div><details class="tool-in"><summary>Werkzeuge für „${esc(ar.n)}“</summary>${TOOLS[c.a].map(toolHTML).join("")}</details>`}
 else if(c.ph==="post"){h+=`<div class="step"><h4>Wie nervös warst du wirklich, als es so weit war?</h4><div class="sld"><input type="range" min="0" max="10" step="1" value="5" id="realIn" class="unset" style="--p:0%" aria-label="Nervosität wirklich, 0 entspannt bis 10 Panik"><b id="realOut">–</b></div><div class="scale"><span>0 · entspannt</span><span>10 · Panik</span></div></div>
@@ -470,16 +478,16 @@ requestAnimationFrame(()=>el.querySelectorAll(".rb i").forEach(i=>i.style.width=
 bindCh()}
 let post={};
 function bindCh(){const c=st.cur,q=s=>$("ch").querySelector(s);
+if(c.ph==="pick"){q("#opts").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const n=newCur(+b.dataset.a,+b.dataset.v);n.l=+b.dataset.l;st.cur=n;ownOpen=false;save();renderCh();window.scrollTo({top:0})};
+q("#ownBtn").onclick=()=>{ownOpen=!ownOpen;renderCh();if(ownOpen)setTimeout(()=>{const i=q("#ownT");if(i)i.focus()},50)};
+const ot=q("#ownT");if(ot){ot.oninput=()=>{q("#ownOk").disabled=ot.value.trim().length<4};
+q("#ownOk").onclick=()=>{const t=ot.value.trim();if(t.length<4)return;const a=+q("#ownA").value;st.custom.push({t,a});ownOpen=false;useOwn(st.custom.length-1);toast("Eigene Challenge gespeichert")}}return}
 if(c.ph==="pre"){q("#fearIn").oninput=e=>{c.fear=+e.target.value;e.target.style.setProperty("--p",c.fear*10+"%");$("fearOut").textContent=c.fear;e.target.classList.remove("unset");q("#goBtn").disabled=false;const n=$("needPre");if(n)n.hidden=true};
 q("#fearChips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const i=+b.dataset.f;c.f=c.f.includes(i)?c.f.filter(x=>x!==i):[...c.f,i];b.setAttribute("aria-pressed",c.f.includes(i))};
 q("#planIn").oninput=e=>{c.plan=e.target.value.trim();save()};
 q("#planQ").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const v="Wenn ich "+b.dataset.p.replace(/^Heute in der/,"heute in der").replace(/^Nach/,"nach").replace(/^Beim/,"beim")+" bin, dann mach ich's.";q("#planIn").value=v;c.plan=v;save();q("#planQ").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b))};
 q("#goBtn").onclick=()=>{c.ph="go";ownOpen=false;save();renderCh();toast(c.plan?"Plan steht. Jetzt raus und machen.":"Gespeichert. Jetzt raus und machen.")};
-const sw=q("#swapBtn");if(sw)sw.onclick=()=>{st.cur=newCur(nextArea(c.a));save();renderCh()};const vb=q("#varBtn");if(vb)vb.onclick=()=>{c.v=((c.v||0)+1)%A[c.a].L[c.l-1].length;save();renderCh()};
-const sb=q("#stdBtn");if(sb)sb.onclick=()=>{st.cur=newCur(c.a);save();renderCh()};
-q("#ownBtn").onclick=()=>{ownOpen=!ownOpen;renderCh();if(ownOpen)setTimeout(()=>{const i=q("#ownT");if(i)i.focus()},50)};
-const ot=q("#ownT");if(ot){ot.oninput=()=>{q("#ownOk").disabled=ot.value.trim().length<4};
-q("#ownOk").onclick=()=>{const t=ot.value.trim();if(t.length<4)return;const a=+q("#ownA").value;st.custom.push({t,a});ownOpen=false;useOwn(st.custom.length-1);toast("Eigene Challenge gespeichert")}}}
+q("#backPick").onclick=()=>{st.cur=pickCur();save();renderCh()}}
 if(c.ph==="go"){q("#doneBtn").onclick=()=>{c.ph="post";post={};save();renderCh()};
 q("#skipBtn").onclick=()=>{const snap=JSON.stringify(st);setTimeout(()=>undoable(snap),350);st.log.push({d:T(),a:c.a,l:c.l,skip:1});if(c.cu==null&&c.l>1&&c.fear>=8){st.lvl[c.a]=c.l-1;toast("Kein Ding. Nächstes Mal eine Stufe leichter.")}else toast("Passiert. Morgen neuer Versuch.");st.cur=null;save();renderAll()};
 q("#smallBtn").onclick=smaller;q("#helpBtn").onclick=()=>startHelp(c);const ab=q("#aiBtn");if(ab)ab.onclick=askAi;if(aiTxt)$("aiBox").innerHTML=aiTxt}
@@ -494,7 +502,7 @@ if(up&&c.l<6){st.lvl[c.a]=c.l+1;st.pass[c.a]=0}
 c.ph="done";aiTxt="";save();renderAll();
 const op=n=>Math.min(F.length,2+Math.floor(n/2)),newFact=op(doneLogs().length)>op(doneLogs().length-1);
 setTimeout(()=>toast(up&&c.l<6?"Stufe "+(c.l+1)+" freigeschaltet":newFact?"Neue Wissenskarte freigeschaltet":"Stark. Eingetragen."),300)}}
-if(c.ph==="done"){q("#moreBtn").onclick=()=>{st.cur=newCur(nextArea(c.a));save();renderCh()};const db=q("#downBtn");if(db)db.onclick=()=>{const l=st.log[st.log.length-1];st.lvl[l.a]=Math.max(1,l.l-1);st.pass[l.a]=0;save();renderAll();toast("Okay – "+A[l.a].n+" geht bei Stufe "+st.lvl[l.a]+" weiter.")}}}
+if(c.ph==="done"){q("#moreBtn").onclick=()=>{st.cur=pickCur();save();renderCh()};const db=q("#downBtn");if(db)db.onclick=()=>{const l=st.log[st.log.length-1];st.lvl[l.a]=Math.max(1,l.l-1);st.pass[l.a]=0;save();renderAll();toast("Okay – "+A[l.a].n+" geht bei Stufe "+st.lvl[l.a]+" weiter.")}}}
 function useOwn(i){const o=st.custom[i];if(!o)return;const a=st.areas.includes(o.a)?o.a:st.areas[0];const c=newCur(a);c.cu=i;st.cur=c;save();renderAll()}
 function smaller(){const c=st.cur;if(c.cu!=null){toast("Mach deine eigene Challenge kleiner – oder nimm eine von der Leiter.");st.cur=newCur(c.a);save();renderCh();return}
 if(c.l>1){const n=newCur(c.a);n.l=c.l-1;n.v=0;n.plan=c.plan;st.cur=n;save();renderCh();toast("Eine Stufe kleiner. Schätz kurz neu ein.")}
