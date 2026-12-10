@@ -78,5 +78,8 @@ Ehrlich berichten: Was nicht geklappt hat oder nur im Browser getestet wurde, st
   keine Emojis, keine Verläufe, Touch-Ziele ≥ 44 px, Kontrast ≥ 4,5:1.
 - Inhalte: jede Challenge mit echter Person, heute machbar, konkret, nicht cringe, sicher für
   Jugendliche. Die App ersetzt keine Therapie (Hilfe: Rat auf Draht 147).
+- Sicherheit nach Entscheidung 001: kein Aufpasser, aber niemanden aktiv allein zu Fremden (Treffen,
+  Orte), an private Orte oder in gefährliche Konfrontationen schicken; kurzes Ansprechen in der
+  Öffentlichkeit ist erlaubt. Hilfe-Hinweise zentral als Link. Dating: nur echte Date-Aufgaben raus (002).
 - Nichts bauen, was Nutzer trackt, Ranglisten, öffentliche Feeds oder Konten braucht.
 - Sprache: Deutsch, locker, österreichisches Alltagsdeutsch in der App.

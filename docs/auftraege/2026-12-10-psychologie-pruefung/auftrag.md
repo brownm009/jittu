@@ -28,3 +28,4 @@ Nicht tun: keine Inhalte ändern, die Prüfung nicht selbst durchführen.
   Bewerbung & Job nur für Suchende
 - offen: nächste Inhaltsrunde (content-author) nach `ergebnis.md` Abschnitt 7; fact-check kann sofort starten
 - Während der Prüfung `js/data/topics.js` nicht ändern (Stellenangaben in den Befunden).
+- 10.12. Marcel entscheidet: Vorsichts-Regel mit Präzisierung (001), Dating nur echte Date-Aufgaben (002), Bewerbung mit Hinweis (003), Psychologin später.
