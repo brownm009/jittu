@@ -33,6 +33,14 @@ Ab Launch (Feb./März 2027), jetzt noch nicht einsetzen:
 Kleine Aufgaben (Tippfehler, eine Challenge, eine Zeile CSS) erledigt der CEO direkt. Die Kette
 lohnt sich nur für größere Arbeit: neue Features, native App, Launch, große Inhaltsrunden.
 
+## Ablage
+
+Jeder größere Auftrag bekommt einen Ordner `docs/auftraege/JJJJ-MM-TT-kurzname/` mit
+`auftrag.md` (Briefing, Status, Verlauf), `briefings/`, `berichte/` und `ergebnis.md`.
+Entscheidungen von Marcel kommen nach `docs/entscheidungen/`. Übersicht: `docs/README.md`.
+Wer keine Schreibrechte hat, liefert den Bericht als Antwort – der CEO legt ihn ab.
+Doku-Änderungen darf der CEO selbst committen; App-Änderungen veröffentlicht nur der release-manager.
+
 ## Briefing (von oben nach unten)
 
 ```
