@@ -24,4 +24,4 @@ Ordner und Dateien werden erst angelegt, wenn sie gebraucht werden.
 
 | Auftrag | Status |
 |---|---|
-| [2026-12-10 Psychologische Prüfung der Challenges](auftraege/2026-12-10-psychologie-pruefung/auftrag.md) | Zusammenführung läuft |
+| [2026-12-10 Psychologische Prüfung der Challenges](auftraege/2026-12-10-psychologie-pruefung/auftrag.md) | Ergebnis fertig ([ergebnis.md](auftraege/2026-12-10-psychologie-pruefung/ergebnis.md)) · wartet auf Entscheidungen Marcel |

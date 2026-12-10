@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Prüfung fertig · Zusammenführung durch head-of-content läuft |
+| **Status** | Zusammenführung fertig (`ergebnis.md`) · wartet auf Entscheidungen von Marcel |
 | **Auftraggeber** | Marcel → CEO |
 | **Verantwortlich** | head-of-content |
 | **Beteiligt** | psychology-advisor (3 Durchgänge A/B/C) |
@@ -22,6 +22,9 @@ Nicht tun: keine Inhalte ändern, die Prüfung nicht selbst durchführen.
 - 10.12. head-of-content: Plan mit 3 parallelen Teilen (A/B/C), C zusätzlich Rahmen → `briefings/`
 - 10.12. psychology-advisor: 3 Berichte, zusammen ca. 140 Befunde, 11 hoch → `berichte/`
 - 10.12. Marcel: Berichte dürfen ins Repo.
-- offen: Zusammenführung und Priorisierung → `ergebnis.md`
-- offen: Entscheidung Marcel zur Vorsichts-Regel (wie streng Jittu bei Sicherheit ist)
+- 10.12. head-of-content: Zusammenführung und Priorisierung → `ergebnis.md` (124 Challenge-Befunde: 97 Muss,
+  19 nur unter Vorsichts-Regel, 8 übervorsichtig; 16 Rahmen-Befunde an Technik/Produkt/fact-checker)
+- offen: Entscheidungen von Marcel (`ergebnis.md` Abschnitt 6): Vorsichts-Regel, Dating, echte Psychologin,
+  Bewerbung & Job nur für Suchende
+- offen: nächste Inhaltsrunde (content-author) nach `ergebnis.md` Abschnitt 7; fact-check kann sofort starten
 - Während der Prüfung `js/data/topics.js` nicht ändern (Stellenangaben in den Befunden).
