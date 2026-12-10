@@ -1,23 +1,93 @@
-// Offline-Cache: App läuft auch ohne Internet
-const CACHE = 'jittu-v7';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+// Service Worker: macht die App installierbar und offline nutzbar.
+//
+// Strategie:
+// - Eigene App-Dateien (HTML, CSS, JS): zuerst Netz, damit Updates sofort ankommen.
+//   Ohne Netz kommt die zuletzt gespeicherte Version aus dem Cache.
+// - Schriften und Icons: zuerst Cache (ändern sich nie).
+//
+// Bei jeder Veröffentlichung CACHE_VERSION hochzählen, dann wird der alte Cache gelöscht.
+// Neue Dateien in APP_FILES eintragen (der Test prüft das).
+
+const CACHE_VERSION = "jittu-v8";
+
+const APP_FILES = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./css/styles.css",
+  "./js/main.js",
+  "./js/core/dates.js",
+  "./js/core/progress.js",
+  "./js/core/store.js",
+  "./js/data/facts.js",
+  "./js/data/texts.js",
+  "./js/data/topics.js",
+  "./js/ui/backup.js",
+  "./js/ui/dom.js",
+  "./js/ui/help.js",
+  "./js/ui/insights.js",
+  "./js/ui/intro.js",
+  "./js/ui/knowledge.js",
+  "./js/ui/ladder.js",
+  "./js/ui/setup.js",
+  "./js/ui/today.js",
+  "./js/ui/week.js",
+  "./icons/icon-192.png",
+  "./icons/apple-touch-icon.png",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_VERSION)
+      .then((cache) => cache.addAll(APP_FILES))
+      .then(() => self.skipWaiting()),
+  );
 });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))),
+      )
+      .then(() => self.clients.claim()),
+  );
 });
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  const url = new URL(e.request.url);
-  // App-Seite: zuerst Netz (für Updates), sonst Cache
-  if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then((r) => { const cp = r.clone(); caches.open(CACHE).then((c) => c.put('./index.html', cp)); return r; }).catch(() => caches.match('./index.html')));
-    return;
+
+function putInCache(request, response) {
+  const copy = response.clone();
+  caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+}
+
+async function networkFirst(request) {
+  try {
+    const response = await fetch(request);
+    if (response.ok) putInCache(request, response);
+    return response;
+  } catch {
+    const cached = await caches.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    return request.mode === "navigate" ? caches.match("./index.html") : Response.error();
   }
-  // Rest (Icons, Schriften): Cache zuerst
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => {
-    if (r.ok && (url.origin === location.origin || url.host.includes('fonts.g'))) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); }
-    return r;
-  })));
+}
+
+async function cacheFirst(request) {
+  const cached = await caches.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok) putInCache(request, response);
+  return response;
+}
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  const isOwnFile = url.origin === location.origin;
+  const isFont = url.host.endsWith("fonts.googleapis.com") || url.host.endsWith("fonts.gstatic.com");
+  const isIcon = isOwnFile && url.pathname.includes("/icons/");
+
+  if (isFont || isIcon) event.respondWith(cacheFirst(event.request));
+  else if (isOwnFile) event.respondWith(networkFirst(event.request));
 });
