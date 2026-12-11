@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Absage zählt, Hilfe sichtbarer · Jittu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/styles.css">
+<style>
+/* Nur Mockup-Rahmen und neue Bausteine. Alle Farben/Schriften aus css/styles.css. */
+body { padding: 0 0 64px; }
+.doc a { color: var(--ink); }
+.doc { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.doc > header { padding: 32px 0 8px; }
+.doc h1 { font: 700 30px/34px var(--fd); letter-spacing: -0.015em; }
+.doc .lead { color: var(--muted); font-size: 15px; line-height: 21px; margin: 8px 0 0; max-width: 70ch; }
+.doc .badge { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 8px; background: var(--sunken); font: 600 13px/18px var(--ft); }
+.toolbar { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.toolbar .seg { grid-template-columns: repeat(3, 1fr); max-width: 360px; margin: 0; }
+.toc { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 4px 0 0; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px 0 0; color: var(--ink); font: 600 14px/18px var(--ft); }
+.screen { padding-top: 40px; }
+.screen > h2 { font: 700 22px/27px var(--fd); }
+.screen > .why { color: var(--ink); font-size: 15px; line-height: 22px; margin: 8px 0 16px; max-width: 75ch; }
+.draft { color: var(--muted); font-size: 13px; line-height: 18px; margin: 12px 0 0; border-top: 1px solid var(--line); padding-top: 8px; }
+.variant { margin-top: 24px; }
+.variant > h3 { font: 600 15px/20px var(--ft); color: var(--muted); margin: 0 0 8px; }
+.pair { display: flex; flex-wrap: wrap; gap: 24px; }
+.frame-wrap > p { margin: 0 0 6px; font: 600 12px/16px var(--ft); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+body[data-show="light"] .frame-wrap.dark, body[data-show="dark"] .frame-wrap.light { display: none; }
+
+.phone { position: relative; width: 390px; max-width: 100%; background: var(--bg); color: var(--ink);
+  border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line-strong); overflow: hidden;
+  padding: 0 20px 110px; }
+.phone.light { color-scheme: light; }
+.phone.dark { color-scheme: dark; }
+.phone.fixed { height: 844px; }
+.phone.has-toast { padding-bottom: 170px; }
+.phone .nav { position: absolute; }
+.phone .toast { position: absolute; width: calc(100% - 40px); }
+.phone .ch .go, .phone .ch .ghost { font-family: var(--ft); }
+.phone.intro-frame { padding: 0; }
+.mock-intro { position: absolute; }
+.mock-intro .sl { flex: 0 0 100%; }
+.mock-intro .slides { overflow: hidden; }
+
+@media (max-width: 430px) {
+  .doc { padding: 0; }
+  .doc > header, .screen > h2, .screen > .why, .draft, .variant > h3, .toolbar, .frame-wrap > p { padding-inline: 16px; }
+  .pair { gap: 16px; }
+  .phone { border-radius: 0; box-shadow: none; border-block: 1px solid var(--line-strong); }
+}
+
+/* ===== Neu: Teil A ===== */
+.abs-hint { margin: 12px 0 0; font-size: 15px; line-height: 21px; color: var(--muted); }
+.abs-hint b { color: var(--ink); font-weight: 600; }
+.abs-row { margin-top: 10px; }
+.abs-row .small { margin-top: 6px; }
+.chip.abs { white-space: normal; text-align: left; line-height: 20px; padding: 10px 16px; }
+.abs-note { margin-top: 12px; background: var(--calm-tint); color: var(--calm-ink); border-radius: 14px;
+  padding: 14px; font-size: 17px; line-height: 24px; }
+.abs-note b { font-weight: 700; }
+.ch .tip.came { margin-top: 10px; }
+
+/* ===== Neu: Teil B ===== */
+.hlink { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 2px; text-decoration: none;
+  font-size: 15px; line-height: 20px; color: var(--muted); align-self: flex-start; }
+.hlink b { color: var(--calm); font-weight: 700; }
+.hlink.top { margin: 6px 0 -6px; }
+.fact.help { text-align: left; margin-top: 16px; } /* .help (60-Sek.-Hilfe) zentriert sonst mit, siehe Spec Offen 6 */
+.fact.help p { margin-bottom: 12px; }
+.fact.help .hmore { margin: 12px 0 4px; }
+.hnums { display: grid; gap: 8px; }
+.hnum { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px;
+  padding: 8px 14px; border-radius: 14px; background: var(--surface); color: var(--calm-ink); text-decoration: none; }
+.hnum span { display: grid; }
+.hnum b { font: 600 15px/20px var(--ft); }
+.hnum small { font-size: 13px; line-height: 18px; color: var(--muted); }
+.hnum strong { font: 700 22px/26px var(--fd); letter-spacing: -0.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ihelp { font-size: 13px !important; line-height: 18px !important; color: #a3a6ad !important; margin-top: 8px !important; }
+.ihelp a { display: inline-block; padding: 13px 0; margin: -13px 0; color: #9be3d8; font-weight: 600; text-underline-offset: 3px; }
+
+/* ===== Neu: Teil C ===== */
+.hint { margin-top: 12px; background: var(--calm-tint); color: var(--calm-ink); border-radius: 22px; padding: 18px 20px; }
+.hint p { margin: 0 0 14px; font-size: 17px; line-height: 24px; }
+.hint .hb { display: flex; gap: 8px; }
+.hint .hb button { flex: 1; min-height: 48px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+.hint .hb .n { background: var(--calm); color: var(--surface); }
+.hint .hb .k { color: var(--calm-ink); box-shadow: inset 0 0 0 1px currentColor; }
+</style>
+</head>
+<body data-show="both">
+<div class="doc">
+<header>
+<h1>Absage zählt, Hilfe sichtbarer</h1>
+<p class="lead">Mockup zur Spec <a href="../specs/absage-und-hilfe.md">docs/specs/absage-und-hilfe.md</a>, Teile A, B und C. Statisch, nichts ist echt verdrahtet. Jeder Screen hell und dunkel; Breite 390 px.</p>
+<span class="badge">Entwurf · ux-designer · 10.12.2026 · wartet auf Freigabe durch Marcel</span>
+</header>
+<div class="toolbar">
+<div class="seg" id="showSeg" role="group" aria-label="Darstellung"><button data-s="both" aria-pressed="true">Beide</button><button data-s="light" aria-pressed="false">Hell</button><button data-s="dark" aria-pressed="false">Dunkel</button></div>
+<nav class="toc" aria-label="Screens"><a href="#s1">1 · Schritt 2 mit Absage-Hinweis</a><a href="#s2">2 · Schritt 3 mit optionalem Absage-Chip</a><a href="#s3">3 · Ergebnis nach Absage</a><a href="#s4">4 · Challenge mit Krisenbezug: Link zur Hilfe</a><a href="#s5">5 · Wissen → Fakten: Hilfe-Karte oben</a><a href="#s6">6 · Intro, Folie 5 mit Hilfe-Zeile</a><a href="#s7">7 · Einmaliger Hinweis bei schwerem Verlauf</a></nav>
+</div>
+<section class="screen" id="s1"><h2>1 · Schritt 2 mit Absage-Hinweis (Teil A)</h2><p class="why">Neu ist nur die Zeile unter den Knöpfen. Sie steht direkt unter „Hat heute nicht geklappt“, also genau dort, wo jemand nach einem Nein sonst falsch abbiegt – ruhig in Grau, nur der Kernsatz in voller Schriftfarbe, damit sie nicht mit dem Glut-Knopf konkurriert. Rahmen zeigt den ersten Blick ohne Scrollen (390 × 844).</p><div class="variant"><h3>Schritt 2 · erster Blick 390 × 844</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light fixed"><header class="hd"><h1>Heute</h1><button>Themen ändern</button></header><div class="wk"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" transform="rotate(-90 38 38)" stroke-dasharray="201" stroke-dashoffset="100"/><text x="38" y="44" text-anchor="middle">2/4</text></svg>
+<div><h3>Diese Woche</h3><p>Noch 2 bis zu deinem Ziel.</p><div class="days"><span class=""><i class="d"></i>Mo</span><span class=""><i class="d"></i>Di</span><span class="t"><i class=""></i>Mi</span><span class=""><i class=""></i>Do</span><span class=""><i class=""></i>Fr</span><span class=""><i class=""></i>Sa</span><span class=""><i class=""></i>So</span></div></div></div><article class="ch"><div class="meta"><span>Freundschaften · Stufe 4/6</span><span>Schritt 2 von 3</span></div>
+<h2>Lad jemanden spontan ein: Kaffee, Gym, Mittag.</h2><p class="tip">Konkret mit Tag und Uhrzeit. „Lass mal“ zählt nicht.</p>
+<div class="pred">Deine Vorhersage: Nervosität <b>8/10</b> · Befürchtung: Ich werde abgelehnt</div>
+<div class="acts"><button class="go">Gemacht – eintragen</button><button class="ghost">60-Sek.-Hilfe</button><button class="ghost">Kleinerer Schritt</button><button class="ghost">Hat heute nicht geklappt</button></div>
+<p class="abs-hint">Gefragt und ein Nein bekommen? <b>Das zählt als gemacht.</b></p>
+<details class="tool-in"><summary>Werkzeuge für „Freundschaften“</summary></details></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark fixed"><header class="hd"><h1>Heute</h1><button>Themen ändern</button></header><div class="wk"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" transform="rotate(-90 38 38)" stroke-dasharray="201" stroke-dashoffset="100"/><text x="38" y="44" text-anchor="middle">2/4</text></svg>
+<div><h3>Diese Woche</h3><p>Noch 2 bis zu deinem Ziel.</p><div class="days"><span class=""><i class="d"></i>Mo</span><span class=""><i class="d"></i>Di</span><span class="t"><i class=""></i>Mi</span><span class=""><i class=""></i>Do</span><span class=""><i class=""></i>Fr</span><span class=""><i class=""></i>Sa</span><span class=""><i class=""></i>So</span></div></div></div><article class="ch"><div class="meta"><span>Freundschaften · Stufe 4/6</span><span>Schritt 2 von 3</span></div>
+<h2>Lad jemanden spontan ein: Kaffee, Gym, Mittag.</h2><p class="tip">Konkret mit Tag und Uhrzeit. „Lass mal“ zählt nicht.</p>
+<div class="pred">Deine Vorhersage: Nervosität <b>8/10</b> · Befürchtung: Ich werde abgelehnt</div>
+<div class="acts"><button class="go">Gemacht – eintragen</button><button class="ghost">60-Sek.-Hilfe</button><button class="ghost">Kleinerer Schritt</button><button class="ghost">Hat heute nicht geklappt</button></div>
+<p class="abs-hint">Gefragt und ein Nein bekommen? <b>Das zählt als gemacht.</b></p>
+<details class="tool-in"><summary>Werkzeuge für „Freundschaften“</summary></details></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div></div></div><p class="draft">Entwurf · Texte und Nummern sind Platzhalter aus der Spec, Wortlaut liefert der Content.</p></section><section class="screen" id="s2"><h2>2 · Schritt 3 mit optionalem Absage-Chip (Teil A)</h2><p class="why">Der Chip sitzt im Block „Wie lief's?“, weil die Absage dort inhaltlich hingehört, aber unter den drei Pflicht-Chips und mit eigener Zeile – so liest er sich als Zusatz, nicht als vierte Antwort. Gewählt sieht er aus wie jeder andere Chip (dunkel mit Haken); „Speichern“ hängt nicht davon ab.</p><div class="variant"><h3>Nicht gewählt</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light"><article class="ch"><div class="meta"><span>Freundschaften · Stufe 4/6</span><span>Schritt 3 von 3</span></div>
+<h2>Lad jemanden spontan ein: Kaffee, Gym, Mittag.</h2><p class="tip">Konkret mit Tag und Uhrzeit. „Lass mal“ zählt nicht.</p>
+<div class="step"><h4>Wie nervös warst du wirklich, als es so weit war?</h4><div class="sld"><input type="range" min="0" max="10" value="5" class="unset" style="--p:0%" aria-label="Nervosität wirklich"><b>–</b></div><div class="scale"><span>0 · entspannt</span><span>10 · Panik</span></div></div>
+<div class="step"><h4>Ist deine Befürchtung eingetreten?</h4><div class="chips"><button class="chip" aria-pressed="false">Ja</button><button class="chip" aria-pressed="false">Teilweise</button><button class="chip" aria-pressed="false">Nein</button></div></div>
+<div class="step"><h4>Wie lief's?</h4><div class="chips"><button class="chip" aria-pressed="false">Unangenehm</button><button class="chip" aria-pressed="false">Okay</button><button class="chip" aria-pressed="false">Richtig gut</button></div><div class="abs-row"><button class="chip abs" aria-pressed="false">Ich hab ein Nein / eine Absage bekommen</button><p class="small">Optional. Zählt genauso als gemacht.</p></div></div>
+<div class="step"><h4>Wie schwer war die Stufe?</h4><div class="chips"><button class="chip" aria-pressed="false">Zu leicht</button><button class="chip" aria-pressed="false">Passt</button><button class="chip" aria-pressed="false">Zu schwer</button></div></div>
+<div class="step"><h4>Was lief besser als erwartet? (optional)</h4><textarea placeholder="Ein Satz reicht."></textarea></div>
+<p class="need">Noch offen: wie nervös du wirklich warst, wie es lief und wie schwer es war.</p>
+<div class="acts"><button class="go" disabled>Speichern</button><button class="ghost">Zurück</button></div></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark"><article class="ch"><div class="meta"><span>Freundschaften · Stufe 4/6</span><span>Schritt 3 von 3</span></div>
+<h2>Lad jemanden spontan ein: Kaffee, Gym, Mittag.</h2><p class="tip">Konkret mit Tag und Uhrzeit. „Lass mal“ zählt nicht.</p>
+<div class="step"><h4>Wie nervös warst du wirklich, als es so weit war?</h4><div class="sld"><input type="range" min="0" max="10" value="5" class="unset" style="--p:0%" aria-label="Nervosität wirklich"><b>–</b></div><div class="scale"><span>0 · entspannt</span><span>10 · Panik</span></div></div>
+<div class="step"><h4>Ist deine Befürchtung eingetreten?</h4><div class="chips"><button class="chip" aria-pressed="false">Ja</button><button class="chip" aria-pressed="false">Teilweise</button><button class="chip" aria-pressed="false">Nein</button></div></div>
+<div class="step"><h4>Wie lief's?</h4><div class="chips"><button class="chip" aria-pressed="false">Unangenehm</button><button class="chip" aria-pressed="false">Okay</button><button class="chip" aria-pressed="false">Richtig gut</button></div><div class="abs-row"><button class="chip abs" aria-pressed="false">Ich hab ein Nein / eine Absage bekommen</button><p class="small">Optional. Zählt genauso als gemacht.</p></div></div>
+<div class="step"><h4>Wie schwer war die Stufe?</h4><div class="chips"><button class="chip" aria-pressed="false">Zu leicht</button><button class="chip" aria-pressed="false">Passt</button><button class="chip" aria-pressed="false">Zu schwer</button></div></div>
+<div class="step"><h4>Was lief besser als erwartet? (optional)</h4><textarea placeholder="Ein Satz reicht."></textarea></div>
+<p class="need">Noch offen: wie nervös du wirklich warst, wie es lief und wie schwer es war.</p>
+<div class="acts"><button class="go" disabled>Speichern</button><button class="ghost">Zurück</button></div></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div></div></div><div class="variant"><h3>Gewählt, alles ausgefüllt</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light"><article class="ch"><div class="meta"><span>Freundschaften · Stufe 4/6</span><span>Schritt 3 von 3</span></div>
+<h2>Lad jemanden spontan ein: Kaffee, Gym, Mittag.</h2><p class="tip">Konkret mit Tag und Uhrzeit. „Lass mal“ zählt nicht.</p>
+<div class="step"><h4>Wie nervös warst du wirklich, als es so weit war?</h4><div class="sld"><input type="range" min="0" max="10" value="6" class="" style="--p:60%" aria-label="Nervosität wirklich"><b>6</b></div><div class="scale"><span>0 · entspannt</span><span>10 · Panik</span></div></div>
+<div class="step"><h4>Ist deine Befürchtung eingetreten?</h4><div class="chips"><button class="chip" aria-pressed="true">Ja</button><button class="chip" aria-pressed="false">Teilweise</button><button class="chip" aria-pressed="false">Nein</button></div></div>
+<div class="step"><h4>Wie lief's?</h4><div class="chips"><button class="chip" aria-pressed="false">Unangenehm</button><button class="chip" aria-pressed="true">Okay</button><button class="chip" aria-pressed="false">Richtig gut</button></div><div class="abs-row"><button class="chip abs" aria-pressed="true">Ich hab ein Nein / eine Absage bekommen</button><p class="small">Optional. Zählt genauso als gemacht.</p></div></div>
+<div class="step"><h4>Wie schwer war die Stufe?</h4><div class="chips"><button class="chip" aria-pressed="false">Zu leicht</button><button class="chip" aria-pressed="true">Passt</button><button class="chip" aria-pressed="false">Zu schwer</button></div></div>
+<div class="step"><h4>Was lief besser als erwartet? (optional)</h4><textarea placeholder="Ein Satz reicht."></textarea></div>
+
+<div class="acts"><button class="go" >Speichern</button><button class="ghost">Zurück</button></div></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark"><article class="ch"><div class="meta"><span>Freundschaften · Stufe 4/6</span><span>Schritt 3 von 3</span></div>
+<h2>Lad jemanden spontan ein: Kaffee, Gym, Mittag.</h2><p class="tip">Konkret mit Tag und Uhrzeit. „Lass mal“ zählt nicht.</p>
+<div class="step"><h4>Wie nervös warst du wirklich, als es so weit war?</h4><div class="sld"><input type="range" min="0" max="10" value="6" class="" style="--p:60%" aria-label="Nervosität wirklich"><b>6</b></div><div class="scale"><span>0 · entspannt</span><span>10 · Panik</span></div></div>
+<div class="step"><h4>Ist deine Befürchtung eingetreten?</h4><div class="chips"><button class="chip" aria-pressed="true">Ja</button><button class="chip" aria-pressed="false">Teilweise</button><button class="chip" aria-pressed="false">Nein</button></div></div>
+<div class="step"><h4>Wie lief's?</h4><div class="chips"><button class="chip" aria-pressed="false">Unangenehm</button><button class="chip" aria-pressed="true">Okay</button><button class="chip" aria-pressed="false">Richtig gut</button></div><div class="abs-row"><button class="chip abs" aria-pressed="true">Ich hab ein Nein / eine Absage bekommen</button><p class="small">Optional. Zählt genauso als gemacht.</p></div></div>
+<div class="step"><h4>Wie schwer war die Stufe?</h4><div class="chips"><button class="chip" aria-pressed="false">Zu leicht</button><button class="chip" aria-pressed="true">Passt</button><button class="chip" aria-pressed="false">Zu schwer</button></div></div>
+<div class="step"><h4>Was lief besser als erwartet? (optional)</h4><textarea placeholder="Ein Satz reicht."></textarea></div>
+
+<div class="acts"><button class="go" >Speichern</button><button class="ghost">Zurück</button></div></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div></div></div><p class="draft">Entwurf · Texte und Nummern sind Platzhalter aus der Spec, Wortlaut liefert der Content.</p></section><section class="screen" id="s3"><h2>3 · Ergebnis nach Absage (Teil A)</h2><p class="why">Balken und Vergleichssatz bleiben, weil sie über die Nervosität sprechen und die stimmt auch nach einem Nein. Der Absage-Satz kommt zusätzlich in einer ruhigen calm-Fläche darunter und rahmt „Befürchtung eingetreten: Ja“ ein. Unten der Toast nach dem Speichern; der Wochenring zeigt, dass der Eintrag zählt.</p><div class="variant"><h3>Ergebnis + Toast</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light has-toast"><header class="hd"><h1>Heute</h1><button>Themen ändern</button></header><div class="wk"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" transform="rotate(-90 38 38)" stroke-dasharray="201" stroke-dashoffset="50"/><text x="38" y="44" text-anchor="middle">3/4</text></svg>
+<div><h3>Diese Woche</h3><p>Noch 1 bis zu deinem Ziel.</p><div class="days"><span class=""><i class="d"></i>Mo</span><span class=""><i class="d"></i>Di</span><span class="t"><i class="d"></i>Mi</span><span class=""><i class=""></i>Do</span><span class=""><i class=""></i>Fr</span><span class=""><i class=""></i>Sa</span><span class=""><i class=""></i>So</span></div></div></div><article class="ch"><div class="meta"><span>Freundschaften · Stufe 4/6</span><span>Erledigt</span></div>
+<h2>Lad jemanden spontan ein: Kaffee, Gym, Mittag.</h2><p class="tip">Konkret mit Tag und Uhrzeit. „Lass mal“ zählt nicht.</p>
+<div class="res"><div class="rb"><span>Erwartet</span><div><i  style="width:80%"></i></div><b>8</b></div><div class="rb"><span>Wirklich</span><div><i class="y" style="width:60%"></i></div><b>6</b></div></div>
+<div class="verdict">Dein Kopf hat um 2 Punkte übertrieben.</div>
+<p class="tip came">Befürchtung eingetreten: Ja</p><div class="abs-note"><b>Du hast gefragt – das war die Übung.</b> Die Antwort liegt nicht bei dir.</div>
+<div class="acts"><button class="go">Noch eine Challenge</button></div></article><div class="toast on" role="status">Eingetragen. Gefragt ist gefragt.</div><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark has-toast"><header class="hd"><h1>Heute</h1><button>Themen ändern</button></header><div class="wk"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" transform="rotate(-90 38 38)" stroke-dasharray="201" stroke-dashoffset="50"/><text x="38" y="44" text-anchor="middle">3/4</text></svg>
+<div><h3>Diese Woche</h3><p>Noch 1 bis zu deinem Ziel.</p><div class="days"><span class=""><i class="d"></i>Mo</span><span class=""><i class="d"></i>Di</span><span class="t"><i class="d"></i>Mi</span><span class=""><i class=""></i>Do</span><span class=""><i class=""></i>Fr</span><span class=""><i class=""></i>Sa</span><span class=""><i class=""></i>So</span></div></div></div><article class="ch"><div class="meta"><span>Freundschaften · Stufe 4/6</span><span>Erledigt</span></div>
+<h2>Lad jemanden spontan ein: Kaffee, Gym, Mittag.</h2><p class="tip">Konkret mit Tag und Uhrzeit. „Lass mal“ zählt nicht.</p>
+<div class="res"><div class="rb"><span>Erwartet</span><div><i  style="width:80%"></i></div><b>8</b></div><div class="rb"><span>Wirklich</span><div><i class="y" style="width:60%"></i></div><b>6</b></div></div>
+<div class="verdict">Dein Kopf hat um 2 Punkte übertrieben.</div>
+<p class="tip came">Befürchtung eingetreten: Ja</p><div class="abs-note"><b>Du hast gefragt – das war die Übung.</b> Die Antwort liegt nicht bei dir.</div>
+<div class="acts"><button class="go">Noch eine Challenge</button></div></article><div class="toast on" role="status">Eingetragen. Gefragt ist gefragt.</div><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div></div></div><p class="draft">Entwurf · Texte und Nummern sind Platzhalter aus der Spec, Wortlaut liefert der Content.</p></section><section class="screen" id="s4"><h2>4 · Challenge mit Krisenbezug: Link zur Hilfe (Teil B4)</h2><p class="why">Der Link steht als eigene Zeile direkt unter dem Tipp, gehört also zum Kopf der Karte und ist in jedem Schritt an derselben Stelle. Grau mit calm-farbigem „→ Hilfe“: auffindbar, aber kein Alarm. Die ganze Zeile ist 44 px hoch antippbar.</p><div class="variant"><h3>Schritt 2</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light"><article class="ch"><div class="meta"><span>Zuhören · Stufe 6/6</span><span>Schritt 2 von 3</span></div>
+<h2>Sei für jemanden da, dem es nicht gut geht: zuhören statt lösen.</h2><p class="tip">Da sein ist mehr als die richtige Antwort.</p><a class="hlink" href="#hilfe" aria-label="Wenn's ernst wird: Hilfe ansehen"><span>Wenn's ernst wird</span><b>→ Hilfe</b></a>
+<div class="pred">Deine Vorhersage: Nervosität <b>7/10</b> · Befürchtung: Mir fällt nichts ein</div>
+<div class="acts"><button class="go">Gemacht – eintragen</button><button class="ghost">60-Sek.-Hilfe</button><button class="ghost">Kleinerer Schritt</button><button class="ghost">Hat heute nicht geklappt</button></div>
+<p class="abs-hint">Gefragt und ein Nein bekommen? <b>Das zählt als gemacht.</b></p>
+<details class="tool-in"><summary>Werkzeuge für „Zuhören“</summary></details></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark"><article class="ch"><div class="meta"><span>Zuhören · Stufe 6/6</span><span>Schritt 2 von 3</span></div>
+<h2>Sei für jemanden da, dem es nicht gut geht: zuhören statt lösen.</h2><p class="tip">Da sein ist mehr als die richtige Antwort.</p><a class="hlink" href="#hilfe" aria-label="Wenn's ernst wird: Hilfe ansehen"><span>Wenn's ernst wird</span><b>→ Hilfe</b></a>
+<div class="pred">Deine Vorhersage: Nervosität <b>7/10</b> · Befürchtung: Mir fällt nichts ein</div>
+<div class="acts"><button class="go">Gemacht – eintragen</button><button class="ghost">60-Sek.-Hilfe</button><button class="ghost">Kleinerer Schritt</button><button class="ghost">Hat heute nicht geklappt</button></div>
+<p class="abs-hint">Gefragt und ein Nein bekommen? <b>Das zählt als gemacht.</b></p>
+<details class="tool-in"><summary>Werkzeuge für „Zuhören“</summary></details></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div></div></div><div class="variant"><h3>Erledigt</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light"><article class="ch"><div class="meta"><span>Zuhören · Stufe 6/6</span><span>Erledigt</span></div>
+<h2>Sei für jemanden da, dem es nicht gut geht: zuhören statt lösen.</h2><p class="tip">Da sein ist mehr als die richtige Antwort.</p><a class="hlink" href="#hilfe" aria-label="Wenn's ernst wird: Hilfe ansehen"><span>Wenn's ernst wird</span><b>→ Hilfe</b></a>
+<div class="res"><div class="rb"><span>Erwartet</span><div><i  style="width:70%"></i></div><b>7</b></div><div class="rb"><span>Wirklich</span><div><i class="y" style="width:40%"></i></div><b>4</b></div></div>
+<div class="verdict">Dein Kopf hat um 3 Punkte übertrieben.</div>
+
+<div class="acts"><button class="go">Noch eine Challenge</button></div></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark"><article class="ch"><div class="meta"><span>Zuhören · Stufe 6/6</span><span>Erledigt</span></div>
+<h2>Sei für jemanden da, dem es nicht gut geht: zuhören statt lösen.</h2><p class="tip">Da sein ist mehr als die richtige Antwort.</p><a class="hlink" href="#hilfe" aria-label="Wenn's ernst wird: Hilfe ansehen"><span>Wenn's ernst wird</span><b>→ Hilfe</b></a>
+<div class="res"><div class="rb"><span>Erwartet</span><div><i  style="width:70%"></i></div><b>7</b></div><div class="rb"><span>Wirklich</span><div><i class="y" style="width:40%"></i></div><b>4</b></div></div>
+<div class="verdict">Dein Kopf hat um 3 Punkte übertrieben.</div>
+
+<div class="acts"><button class="go">Noch eine Challenge</button></div></article><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div></div></div><p class="draft">Entwurf · Texte und Nummern sind Platzhalter aus der Spec, Wortlaut liefert der Content.</p></section><section class="screen" id="s5"><h2>5 · Wissen → Fakten: Hilfe-Karte oben (Teil B1, B2)</h2><p class="why">Die Karte steht direkt unter dem Umschalter, vor allem anderen. Nummern sind ganze Zeilen (56 px) auf heller Fläche innerhalb der calm-Karte: groß genug zum Tippen, ohne wie ein Notfallknopf zu wirken. Der lange Erklärtext ist geteilt (ein Satz vor, ein Satz nach den Nummern), damit die Nummern auch mit 4 Einträgen ohne Scrollen sichtbar sind. Rahmen = erster Blick (390 × 844).</p><div class="variant"><h3>B1 · 1 Nummer · erster Blick 390 × 844</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light fixed"><header class="hd sub"><h1>Wissen</h1><button>Themen ändern</button></header><h2 class="vt">Wissen</h2><div class="seg" role="group" aria-label="Ansicht"><button aria-pressed="false">Werkzeuge</button><button aria-pressed="true">Fakten</button></div><div class="fact help" data-anchor="hilfe" tabindex="-1"><h3>Wann du dir Hilfe holen solltest</h3>
+<p>Wenn's dich über Wochen runterzieht oder du Schule und Treffen dauernd vermeidest: Das ist kein Charakterfehler, sondern gut behandelbar.</p>
+<div class="hnums"><a class="hnum" href="tel:147" aria-label="Rat auf Draht anrufen, 147"><span><b>Rat auf Draht</b><small>anonym, gratis, rund um die Uhr</small></span><strong>147</strong></a></div>
+<p class="hmore">Oder red mit einer Vertrauensperson oder deiner Hausärztin.</p>
+<small>Diese App ersetzt keine Therapie.</small></div>
+<p class="intro-t">Alle zwei Challenges schaltet sich eine neue Karte frei. Kurz lesen reicht.</p>
+<button class="sec replay">Intro nochmal ansehen</button>
+<div class="fact"><h3>Die Sympathie-Lücke</h3><p>Nach einem Gespräch schätzen wir, wie sehr uns der andere mochte, im Schnitt zu niedrig ein: 5,2 statt 5,8 von 7. Bei Schüchternen ist die Lücke größer.</p><small>Quelle: Boothby et al. 2018</small></div><nav class="nav"><div><button data-v="heute">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen" aria-current="true">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark fixed"><header class="hd sub"><h1>Wissen</h1><button>Themen ändern</button></header><h2 class="vt">Wissen</h2><div class="seg" role="group" aria-label="Ansicht"><button aria-pressed="false">Werkzeuge</button><button aria-pressed="true">Fakten</button></div><div class="fact help" data-anchor="hilfe" tabindex="-1"><h3>Wann du dir Hilfe holen solltest</h3>
+<p>Wenn's dich über Wochen runterzieht oder du Schule und Treffen dauernd vermeidest: Das ist kein Charakterfehler, sondern gut behandelbar.</p>
+<div class="hnums"><a class="hnum" href="tel:147" aria-label="Rat auf Draht anrufen, 147"><span><b>Rat auf Draht</b><small>anonym, gratis, rund um die Uhr</small></span><strong>147</strong></a></div>
+<p class="hmore">Oder red mit einer Vertrauensperson oder deiner Hausärztin.</p>
+<small>Diese App ersetzt keine Therapie.</small></div>
+<p class="intro-t">Alle zwei Challenges schaltet sich eine neue Karte frei. Kurz lesen reicht.</p>
+<button class="sec replay">Intro nochmal ansehen</button>
+<div class="fact"><h3>Die Sympathie-Lücke</h3><p>Nach einem Gespräch schätzen wir, wie sehr uns der andere mochte, im Schnitt zu niedrig ein: 5,2 statt 5,8 von 7. Bei Schüchternen ist die Lücke größer.</p><small>Quelle: Boothby et al. 2018</small></div><nav class="nav"><div><button data-v="heute">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen" aria-current="true">Wissen</button></div></nav></div></div></div></div><div class="variant"><h3>B1 · 4 Nummern (Platzhalter) · erster Blick 390 × 844</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light fixed"><header class="hd sub"><h1>Wissen</h1><button>Themen ändern</button></header><h2 class="vt">Wissen</h2><div class="seg" role="group" aria-label="Ansicht"><button aria-pressed="false">Werkzeuge</button><button aria-pressed="true">Fakten</button></div><div class="fact help" data-anchor="hilfe" tabindex="-1"><h3>Wann du dir Hilfe holen solltest</h3>
+<p>Wenn's dich über Wochen runterzieht oder du Schule und Treffen dauernd vermeidest: Das ist kein Charakterfehler, sondern gut behandelbar.</p>
+<div class="hnums"><a class="hnum" href="tel:147" aria-label="Rat auf Draht anrufen, 147"><span><b>Rat auf Draht</b><small>anonym, gratis, rund um die Uhr</small></span><strong>147</strong></a><a class="hnum" href="tel:142" aria-label="Telefonseelsorge anrufen, 142"><span><b>Telefonseelsorge</b><small>Platzhalter · ab 18</small></span><strong>142</strong></a><a class="hnum" href="tel:116111" aria-label="Nummer gegen Kummer anrufen, 116 111"><span><b>Nummer gegen Kummer</b><small>Platzhalter · Deutschland</small></span><strong>116 111</strong></a><a class="hnum" href="tel:112" aria-label="Notruf anrufen, 112"><span><b>Notruf</b><small>Platzhalter · bei Gefahr</small></span><strong>112</strong></a></div>
+<p class="hmore">Oder red mit einer Vertrauensperson oder deiner Hausärztin.</p>
+<small>Diese App ersetzt keine Therapie.</small></div>
+<p class="intro-t">Alle zwei Challenges schaltet sich eine neue Karte frei. Kurz lesen reicht.</p>
+<button class="sec replay">Intro nochmal ansehen</button>
+<div class="fact"><h3>Die Sympathie-Lücke</h3><p>Nach einem Gespräch schätzen wir, wie sehr uns der andere mochte, im Schnitt zu niedrig ein: 5,2 statt 5,8 von 7. Bei Schüchternen ist die Lücke größer.</p><small>Quelle: Boothby et al. 2018</small></div><nav class="nav"><div><button data-v="heute">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen" aria-current="true">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark fixed"><header class="hd sub"><h1>Wissen</h1><button>Themen ändern</button></header><h2 class="vt">Wissen</h2><div class="seg" role="group" aria-label="Ansicht"><button aria-pressed="false">Werkzeuge</button><button aria-pressed="true">Fakten</button></div><div class="fact help" data-anchor="hilfe" tabindex="-1"><h3>Wann du dir Hilfe holen solltest</h3>
+<p>Wenn's dich über Wochen runterzieht oder du Schule und Treffen dauernd vermeidest: Das ist kein Charakterfehler, sondern gut behandelbar.</p>
+<div class="hnums"><a class="hnum" href="tel:147" aria-label="Rat auf Draht anrufen, 147"><span><b>Rat auf Draht</b><small>anonym, gratis, rund um die Uhr</small></span><strong>147</strong></a><a class="hnum" href="tel:142" aria-label="Telefonseelsorge anrufen, 142"><span><b>Telefonseelsorge</b><small>Platzhalter · ab 18</small></span><strong>142</strong></a><a class="hnum" href="tel:116111" aria-label="Nummer gegen Kummer anrufen, 116 111"><span><b>Nummer gegen Kummer</b><small>Platzhalter · Deutschland</small></span><strong>116 111</strong></a><a class="hnum" href="tel:112" aria-label="Notruf anrufen, 112"><span><b>Notruf</b><small>Platzhalter · bei Gefahr</small></span><strong>112</strong></a></div>
+<p class="hmore">Oder red mit einer Vertrauensperson oder deiner Hausärztin.</p>
+<small>Diese App ersetzt keine Therapie.</small></div>
+<p class="intro-t">Alle zwei Challenges schaltet sich eine neue Karte frei. Kurz lesen reicht.</p>
+<button class="sec replay">Intro nochmal ansehen</button>
+<div class="fact"><h3>Die Sympathie-Lücke</h3><p>Nach einem Gespräch schätzen wir, wie sehr uns der andere mochte, im Schnitt zu niedrig ein: 5,2 statt 5,8 von 7. Bei Schüchternen ist die Lücke größer.</p><small>Quelle: Boothby et al. 2018</small></div><nav class="nav"><div><button data-v="heute">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen" aria-current="true">Wissen</button></div></nav></div></div></div></div><div class="variant"><h3>B1 + B2 · Zeile im Segment Werkzeuge · erster Blick 390 × 844</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light fixed"><header class="hd sub"><h1>Wissen</h1><button>Themen ändern</button></header><h2 class="vt">Wissen</h2><a class="hlink top" href="#hilfe" aria-label="Wenn's dir grad nicht gut geht: Hilfe ansehen"><span>Wenn's dir grad nicht gut geht</span><b>→ Hilfe</b></a><div class="seg" role="group" aria-label="Ansicht"><button aria-pressed="true">Werkzeuge</button><button aria-pressed="false">Fakten</button></div><p class="intro-t">Kurze Techniken zum Anwenden. Zuerst die für deine Themen.</p>
+<div class="tgroup"><h3>Leute ansprechen</h3><div class="tl"><h4>Situations-Einstieg</h4><p class="when">Wenn du jemanden ansprechen willst</p><ol><li>Bemerk etwas, das ihr gerade gemeinsam habt</li><li>Kommentier es kurz</li><li>Häng eine offene Frage an</li></ol><p class="ex">„Ganz schön voll heute. Kommst du öfter her?“</p></div></div><nav class="nav"><div><button data-v="heute">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen" aria-current="true">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark fixed"><header class="hd sub"><h1>Wissen</h1><button>Themen ändern</button></header><h2 class="vt">Wissen</h2><a class="hlink top" href="#hilfe" aria-label="Wenn's dir grad nicht gut geht: Hilfe ansehen"><span>Wenn's dir grad nicht gut geht</span><b>→ Hilfe</b></a><div class="seg" role="group" aria-label="Ansicht"><button aria-pressed="true">Werkzeuge</button><button aria-pressed="false">Fakten</button></div><p class="intro-t">Kurze Techniken zum Anwenden. Zuerst die für deine Themen.</p>
+<div class="tgroup"><h3>Leute ansprechen</h3><div class="tl"><h4>Situations-Einstieg</h4><p class="when">Wenn du jemanden ansprechen willst</p><ol><li>Bemerk etwas, das ihr gerade gemeinsam habt</li><li>Kommentier es kurz</li><li>Häng eine offene Frage an</li></ol><p class="ex">„Ganz schön voll heute. Kommst du öfter her?“</p></div></div><nav class="nav"><div><button data-v="heute">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen" aria-current="true">Wissen</button></div></nav></div></div></div></div><div class="variant"><h3>B1 + B2 · 4 Nummern, ungünstigster Fall · erster Blick 390 × 844</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light fixed"><header class="hd sub"><h1>Wissen</h1><button>Themen ändern</button></header><h2 class="vt">Wissen</h2><a class="hlink top" href="#hilfe" aria-label="Wenn's dir grad nicht gut geht: Hilfe ansehen"><span>Wenn's dir grad nicht gut geht</span><b>→ Hilfe</b></a><div class="seg" role="group" aria-label="Ansicht"><button aria-pressed="false">Werkzeuge</button><button aria-pressed="true">Fakten</button></div><div class="fact help" data-anchor="hilfe" tabindex="-1"><h3>Wann du dir Hilfe holen solltest</h3>
+<p>Wenn's dich über Wochen runterzieht oder du Schule und Treffen dauernd vermeidest: Das ist kein Charakterfehler, sondern gut behandelbar.</p>
+<div class="hnums"><a class="hnum" href="tel:147" aria-label="Rat auf Draht anrufen, 147"><span><b>Rat auf Draht</b><small>anonym, gratis, rund um die Uhr</small></span><strong>147</strong></a><a class="hnum" href="tel:142" aria-label="Telefonseelsorge anrufen, 142"><span><b>Telefonseelsorge</b><small>Platzhalter · ab 18</small></span><strong>142</strong></a><a class="hnum" href="tel:116111" aria-label="Nummer gegen Kummer anrufen, 116 111"><span><b>Nummer gegen Kummer</b><small>Platzhalter · Deutschland</small></span><strong>116 111</strong></a><a class="hnum" href="tel:112" aria-label="Notruf anrufen, 112"><span><b>Notruf</b><small>Platzhalter · bei Gefahr</small></span><strong>112</strong></a></div>
+<p class="hmore">Oder red mit einer Vertrauensperson oder deiner Hausärztin.</p>
+<small>Diese App ersetzt keine Therapie.</small></div>
+<p class="intro-t">Alle zwei Challenges schaltet sich eine neue Karte frei. Kurz lesen reicht.</p>
+<button class="sec replay">Intro nochmal ansehen</button>
+<div class="fact"><h3>Die Sympathie-Lücke</h3><p>Nach einem Gespräch schätzen wir, wie sehr uns der andere mochte, im Schnitt zu niedrig ein: 5,2 statt 5,8 von 7. Bei Schüchternen ist die Lücke größer.</p><small>Quelle: Boothby et al. 2018</small></div><nav class="nav"><div><button data-v="heute">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen" aria-current="true">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark fixed"><header class="hd sub"><h1>Wissen</h1><button>Themen ändern</button></header><h2 class="vt">Wissen</h2><a class="hlink top" href="#hilfe" aria-label="Wenn's dir grad nicht gut geht: Hilfe ansehen"><span>Wenn's dir grad nicht gut geht</span><b>→ Hilfe</b></a><div class="seg" role="group" aria-label="Ansicht"><button aria-pressed="false">Werkzeuge</button><button aria-pressed="true">Fakten</button></div><div class="fact help" data-anchor="hilfe" tabindex="-1"><h3>Wann du dir Hilfe holen solltest</h3>
+<p>Wenn's dich über Wochen runterzieht oder du Schule und Treffen dauernd vermeidest: Das ist kein Charakterfehler, sondern gut behandelbar.</p>
+<div class="hnums"><a class="hnum" href="tel:147" aria-label="Rat auf Draht anrufen, 147"><span><b>Rat auf Draht</b><small>anonym, gratis, rund um die Uhr</small></span><strong>147</strong></a><a class="hnum" href="tel:142" aria-label="Telefonseelsorge anrufen, 142"><span><b>Telefonseelsorge</b><small>Platzhalter · ab 18</small></span><strong>142</strong></a><a class="hnum" href="tel:116111" aria-label="Nummer gegen Kummer anrufen, 116 111"><span><b>Nummer gegen Kummer</b><small>Platzhalter · Deutschland</small></span><strong>116 111</strong></a><a class="hnum" href="tel:112" aria-label="Notruf anrufen, 112"><span><b>Notruf</b><small>Platzhalter · bei Gefahr</small></span><strong>112</strong></a></div>
+<p class="hmore">Oder red mit einer Vertrauensperson oder deiner Hausärztin.</p>
+<small>Diese App ersetzt keine Therapie.</small></div>
+<p class="intro-t">Alle zwei Challenges schaltet sich eine neue Karte frei. Kurz lesen reicht.</p>
+<button class="sec replay">Intro nochmal ansehen</button>
+<div class="fact"><h3>Die Sympathie-Lücke</h3><p>Nach einem Gespräch schätzen wir, wie sehr uns der andere mochte, im Schnitt zu niedrig ein: 5,2 statt 5,8 von 7. Bei Schüchternen ist die Lücke größer.</p><small>Quelle: Boothby et al. 2018</small></div><nav class="nav"><div><button data-v="heute">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen" aria-current="true">Wissen</button></div></nav></div></div></div></div><p class="draft">Entwurf · Texte und Nummern sind Platzhalter aus der Spec, Wortlaut liefert der Content.</p></section><section class="screen" id="s6"><h2>6 · Intro, Folie 5 mit Hilfe-Zeile (Teil B3)</h2><p class="why">Eine kleine Zeile unten im Text der Folie, gleiche Größe wie die Quellenangaben der anderen Folien. Nur „Rat auf Draht, 147“ ist Link (Polsterung macht ihn 44 px hoch). Das Intro hat immer den festen dunklen Hintergrund, deshalb sehen hell und dunkel gleich aus.</p><div class="variant"><h3>Folie 5 · erster Blick 390 × 844</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light fixed intro-frame"><div class="intro mock-intro"><div class="slides"><section class="sl on">
+<small>Fakt 5 von 5</small><h2>So läuft's hier.</h2>
+<p>Jeden Tag eine kleine Challenge aus deinen Themen. Vorher schätzt du, wie schlimm es wird, danach trägst du ein, wie es wirklich war. Du setzt dir ein Wochenziel statt einer gnadenlosen Tages-Streak. Wenn's zu leicht wird, geht's eine Stufe höher. Gut 10 Wochen dranbleiben bringt am meisten.</p>
+<p class="ihelp">Jittu ersetzt keine Therapie. Wenn's dir schlecht geht: <a href="tel:147" aria-label="Rat auf Draht anrufen, 147">Rat auf Draht, 147</a> – anonym und gratis.</p>
+</section></div>
+<div class="ibar"><button class="skip">Überspringen</button><div class="dots"><i></i><i></i><i></i><i></i><i class="a"></i></div><button class="pri">Los geht's</button></div></div></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark fixed intro-frame"><div class="intro mock-intro"><div class="slides"><section class="sl on">
+<small>Fakt 5 von 5</small><h2>So läuft's hier.</h2>
+<p>Jeden Tag eine kleine Challenge aus deinen Themen. Vorher schätzt du, wie schlimm es wird, danach trägst du ein, wie es wirklich war. Du setzt dir ein Wochenziel statt einer gnadenlosen Tages-Streak. Wenn's zu leicht wird, geht's eine Stufe höher. Gut 10 Wochen dranbleiben bringt am meisten.</p>
+<p class="ihelp">Jittu ersetzt keine Therapie. Wenn's dir schlecht geht: <a href="tel:147" aria-label="Rat auf Draht anrufen, 147">Rat auf Draht, 147</a> – anonym und gratis.</p>
+</section></div>
+<div class="ibar"><button class="skip">Überspringen</button><div class="dots"><i></i><i></i><i></i><i></i><i class="a"></i></div><button class="pri">Los geht's</button></div></div></div></div></div></div><p class="draft">Entwurf · Texte und Nummern sind Platzhalter aus der Spec, Wortlaut liefert der Content.</p></section><section class="screen" id="s7"><h2>7 · Einmaliger Hinweis bei schwerem Verlauf (Teil C)</h2><p class="why">Eine eigene ruhige Karte unter der Ergebnis-Karte, kein Pop-up, kein Icon, keine Warnfarbe. Die Glut bleibt bei „Noch eine Challenge“; „Hilfe ansehen“ ist calm gefüllt, „Passt, danke“ nur umrandet – beide schließen den Hinweis.</p><div class="variant"><h3>Nach dem Speichern</h3><div class="pair"><div class="frame-wrap light"><p>Hell</p><div class="phone light"><header class="hd"><h1>Heute</h1><button>Themen ändern</button></header><div class="wk"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" transform="rotate(-90 38 38)" stroke-dasharray="201" stroke-dashoffset="50"/><text x="38" y="44" text-anchor="middle">3/4</text></svg>
+<div><h3>Diese Woche</h3><p>Noch 1 bis zu deinem Ziel.</p><div class="days"><span class=""><i class="d"></i>Mo</span><span class=""><i class="d"></i>Di</span><span class="t"><i class="d"></i>Mi</span><span class=""><i class=""></i>Do</span><span class=""><i class=""></i>Fr</span><span class=""><i class=""></i>Sa</span><span class=""><i class=""></i>So</span></div></div></div><article class="ch"><div class="meta"><span>Konflikte · Stufe 3/6</span><span>Erledigt</span></div>
+<h2>Sprich ein Missverständnis an, statt es stehen zu lassen.</h2><p class="tip">„Ich glaub, da haben wir uns falsch verstanden.“</p>
+<div class="res"><div class="rb"><span>Erwartet</span><div><i  style="width:90%"></i></div><b>9</b></div><div class="rb"><span>Wirklich</span><div><i class="y" style="width:90%"></i></div><b>9</b></div></div>
+<div class="verdict">Genau richtig eingeschätzt.</div>
+<p class="tip came">Befürchtung eingetreten: Teilweise</p>
+<div class="acts"><button class="go">Noch eine Challenge</button></div></article><div class="hint" role="region" aria-label="Hinweis"><p>Ist grad viel los bei dir? Manchmal steckt mehr dahinter als Nervosität – und dafür gibt's Leute, die sich auskennen.</p>
+<div class="hb"><button class="n">Hilfe ansehen</button><button class="k">Passt, danke</button></div></div><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div><div class="frame-wrap dark"><p>Dunkel</p><div class="phone dark"><header class="hd"><h1>Heute</h1><button>Themen ändern</button></header><div class="wk"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" transform="rotate(-90 38 38)" stroke-dasharray="201" stroke-dashoffset="50"/><text x="38" y="44" text-anchor="middle">3/4</text></svg>
+<div><h3>Diese Woche</h3><p>Noch 1 bis zu deinem Ziel.</p><div class="days"><span class=""><i class="d"></i>Mo</span><span class=""><i class="d"></i>Di</span><span class="t"><i class="d"></i>Mi</span><span class=""><i class=""></i>Do</span><span class=""><i class=""></i>Fr</span><span class=""><i class=""></i>Sa</span><span class=""><i class=""></i>So</span></div></div></div><article class="ch"><div class="meta"><span>Konflikte · Stufe 3/6</span><span>Erledigt</span></div>
+<h2>Sprich ein Missverständnis an, statt es stehen zu lassen.</h2><p class="tip">„Ich glaub, da haben wir uns falsch verstanden.“</p>
+<div class="res"><div class="rb"><span>Erwartet</span><div><i  style="width:90%"></i></div><b>9</b></div><div class="rb"><span>Wirklich</span><div><i class="y" style="width:90%"></i></div><b>9</b></div></div>
+<div class="verdict">Genau richtig eingeschätzt.</div>
+<p class="tip came">Befürchtung eingetreten: Teilweise</p>
+<div class="acts"><button class="go">Noch eine Challenge</button></div></article><div class="hint" role="region" aria-label="Hinweis"><p>Ist grad viel los bei dir? Manchmal steckt mehr dahinter als Nervosität – und dafür gibt's Leute, die sich auskennen.</p>
+<div class="hb"><button class="n">Hilfe ansehen</button><button class="k">Passt, danke</button></div></div><nav class="nav"><div><button data-v="heute" aria-current="true">Heute</button><button data-v="leiter">Leiter</button><button data-v="erk">Erkenntnisse</button><button data-v="wissen">Wissen</button></div></nav></div></div></div></div><p class="draft">Entwurf · Texte und Nummern sind Platzhalter aus der Spec, Wortlaut liefert der Content.</p></section>
+</div>
+<script>
+const seg = document.getElementById('showSeg');
+seg.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.body.dataset.show = b.dataset.s;
+  if (b.dataset.s === 'both') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.dataset.theme = b.dataset.s;
+});
+document.querySelectorAll('.phone a[href^="#"], .phone button').forEach((el) => el.addEventListener('click', (e) => e.preventDefault()));
+</script>
+</body>
+</html>

@@ -25,3 +25,6 @@ Ordner und Dateien werden erst angelegt, wenn sie gebraucht werden.
 | Auftrag | Status |
 |---|---|
 | [2026-12-10 Psychologische Prüfung der Challenges](auftraege/2026-12-10-psychologie-pruefung/auftrag.md) | Ergebnis fertig ([ergebnis.md](auftraege/2026-12-10-psychologie-pruefung/ergebnis.md)) · wartet auf Entscheidungen Marcel |
+| [2026-12-10 Verlauf absichern und Stufenfehler](auftraege/2026-12-10-technik-verlauf-und-stufen/auftrag.md) | Planung (Technik) |
+| [2026-12-10 Inhaltsrunde 1](auftraege/2026-12-10-inhaltsrunde-1/auftrag.md) | Planung (Inhalte) |
+| [2026-12-10 Absage zählt, Hilfe sichtbarer](auftraege/2026-12-10-absage-und-hilfe/auftrag.md) | Planung (Produkt) |
